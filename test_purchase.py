@@ -139,6 +139,30 @@ def test_price_validation(driver):
     assert total == "Total: $32.39"
 
 
+
+def test_price_validation(driver):
+
+    add_product(driver)
+    open_cart(driver)
+    checkout(driver)
+
+    item_price = driver.find_element(
+        By.CLASS_NAME, "inventory_item_price"
+    ).text
+
+    subtotal = driver.find_element(
+        By.CLASS_NAME, "summary_subtotal_label"
+    ).text
+
+    total = driver.find_element(
+        By.CLASS_NAME, "summary_total_label"
+    ).text
+
+    assert item_price == "$29.99"
+    assert subtotal == "Item total: $29.99"
+    assert total == "Total: $99.99"   # wrong on purpose (actual: Total: $32.39)
+
+
 # 6. Complete Product Purchase
 
 def test_purchase_complete(driver):
