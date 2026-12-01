@@ -62,14 +62,14 @@ def checkout(driver):
     )
 
 
-# 1. Login Validation
+
 
 def test_login_success(driver):
 
     assert "inventory.html" in driver.current_url
 
 
-# 2. Add Product to Cart
+
 
 def test_add_to_cart(driver):
 
@@ -82,7 +82,7 @@ def test_add_to_cart(driver):
     assert cart_count == "1"
 
 
-# 3. Cart Validation
+
 
 def test_cart_validation(driver):
 
@@ -103,7 +103,7 @@ def test_cart_validation(driver):
     assert product_price == "$29.99"
 
 
-# 4. Checkout Validation
+
 
 def test_checkout(driver):
 
@@ -114,7 +114,7 @@ def test_checkout(driver):
     assert "checkout-step-two.html" in driver.current_url
 
 
-# 5. Price Validation
+
 
 def test_price_validation(driver):
 
@@ -163,7 +163,7 @@ def test_price_validation(driver):
     assert total == "Total: $99.99"   # wrong on purpose (actual: Total: $32.39)
 
 
-# 6. Complete Product Purchase
+
 
 def test_purchase_complete(driver):
 
